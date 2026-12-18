@@ -2956,7 +2956,7 @@ function MediaUnlockTest_ESPNPlus() {
     local espnCookies=$(echo "$MEDIA_COOKIE" | sed -n '11p')
     local tokenContent=$(curl ${CURL_DEFAULT_OPTS} -s 'https://espn.api.edge.bamgrid.com/token' -X POST -H "authorization: Bearer ZXNwbiZicm93c2VyJjEuMC4w.ptUt7QxsteaRruuPmGZFaJByOoqKvDP2a5YkInHrc7c" -d "$espnCookies" --user-agent "${UA_BROWSER}")
     if [ -z "$tokenContent" ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
         return
     fi
 
@@ -2964,21 +2964,21 @@ function MediaUnlockTest_ESPNPlus() {
     local is403=$(echo "$tokenContent" | grep '403 ERROR')
 
     if [ -n "$isBlocked" ] || [ -n "$is403" ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}No${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}No${Font_Suffix}\n"
         return
     fi
 
     local fakeContent=$(echo "$MEDIA_COOKIE" | sed -n '10p')
     local refreshToken=$(echo "$tokenContent" | grep -woP '"refresh_token"\s{0,}:\s{0,}"\K[^"]+')
     if [ -z "$refreshToken" ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}Failed (Error: PAGE ERROR)${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}Failed (Error: PAGE ERROR)${Font_Suffix}\n"
         return
     fi
 
     local espnContent=$(echo "$fakeContent" | sed "s/ILOVESTAR/${refreshToken}/g")
     local tmpresult=$(curl ${CURL_DEFAULT_OPTS} -sL 'https://espn.api.edge.bamgrid.com/graph/v1/device/graphql' -X POST -H "authorization: ZXNwbiZicm93c2VyJjEuMC4w.ptUt7QxsteaRruuPmGZFaJByOoqKvDP2a5YkInHrc7c" -d "$espnContent" --user-agent "${UA_BROWSER}")
     if [ -z "$tmpresult" ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
         return
     fi
 
@@ -2986,16 +2986,16 @@ function MediaUnlockTest_ESPNPlus() {
     local inSupportedLocation=$(echo "$tmpresult" | grep -woP '"inSupportedLocation"\s{0,}:\s{0,}\K(false|true)')
 
     if [ -z "$region" ] || [ -z "$inSupportedLocation" ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}Failed (Error: PAGE ERROR)${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}Failed (Error: PAGE ERROR)${Font_Suffix}\n"
         return
     fi
 
     if [ "$region" == 'US' ] && [ "$inSupportedLocation" == 'true' ]; then
-        echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Green}Yes${Font_Suffix}\n"
+        echo -n -e "\r ESPN+:\t\t\t\t${Font_Green}Yes${Font_Suffix}\n"
         return
     fi
 
-    echo -n -e "\r ESPN+:${Font_SkyBlue}[Sponsored by Jam]${Font_Suffix}\t\t${Font_Red}No${Font_Suffix}\n"
+    echo -n -e "\r ESPN+:\t\t\t\t${Font_Red}No${Font_Suffix}\n"
 }
 
 function MediaUnlockTest_Stan() {
@@ -5474,7 +5474,6 @@ function showScriptTitle() {
         echo -e " [Stream Platform & Game Region Restriction Test]"
         echo ''
         echo -e "${Font_Green}Github Repository:${Font_Suffix} ${Font_Yellow} https://github.com/lmc999/RegionRestrictionCheck ${Font_Suffix}"
-        echo -e "${Font_Green}Telegram Discussion Group:${Font_Suffix} ${Font_Yellow} https://t.me/gameaccelerate ${Font_Suffix}"
         echo ''
         echo -e " ** Test Starts At: $(date)"
         echo -e " ** Version: ${VER}"
@@ -5483,7 +5482,6 @@ function showScriptTitle() {
         echo -e " [流媒体平台及游戏区域限制测试]"
         echo ''
         echo -e "${Font_Green}项目地址${Font_Suffix} ${Font_Yellow}https://github.com/lmc999/RegionRestrictionCheck ${Font_Suffix}"
-        echo -e "${Font_Green}BUG 反馈或使用交流可加 TG 群组${Font_Suffix} ${Font_Yellow}https://t.me/gameaccelerate ${Font_Suffix}"
         echo ''
         echo -e " ** 测试时间: $(date)"
         echo -e " ** 版本: ${VER}"
@@ -5529,7 +5527,6 @@ function inputOptions() {
             echo -e "${Font_SkyBlue}输入数字 [88]: [   Instagram音乐   ]检测${Font_Suffix}"
             echo -e "${Font_SkyBlue}输入数字 [99]: [   体育直播平台    ]检测${Font_Suffix}"
             echo -e "${Font_SkyBlue}输入数字 [66]: [     全部平台      ]检测${Font_Suffix}"
-            echo -e "${Font_Purple}输入数字 [69]: [   广告推广投放    ]咨询${Font_Suffix}"
             read -p "请输入正确数字或直接按回车:" num
         fi
 
@@ -5929,56 +5926,17 @@ function runScript() {
         fi
         return
     fi
-    if [ "$REGION_ID" -eq 69 ]; then
-        echo ''
-        echo ''
-        echo -e "${Font_Red}**************************${Font_Suffix}"
-        echo -e "${Font_Red}*                        *${Font_Suffix}"
-        echo -e "${Font_Red}*${Font_Suffix} 广告招租               ${Font_Red}*${Font_Suffix}"
-        echo -e "${Font_Red}*${Font_Suffix} 请联系：@reidschat_bot ${Font_Red}*${Font_Suffix}"
-        echo -e "${Font_Red}*                        *${Font_Suffix}"
-        echo -e "${Font_Red}**************************${Font_Suffix}"
-        return
-    fi
 }
 
 function showGoodbye() {
-    case "$NUM" in
-        1) ADN='TW' ;;
-        3) ADN='JP' ;;
-        4) ADN='US' ;;
-        8) ADN="KR" ;;
-        *) ADN="$(echo $(($RANDOM % 2 + 1)))" ;;
-    esac
-
     if [ "$LANGUAGE" == 'en' ]; then
         echo -e "${Font_Green}Testing Done! Thanks for Using This Script!${Font_Suffix}"
         echo -e ''
         echo -e "${Font_Yellow}Number of Script Runs for Today: ${TODAY_RUN_TIMES}; Total Number of Script Runs: ${TOTAL_RUN_TIMES}${Font_Suffix}"
-        echo -e ''
-        bash <(curl ${CURL_DEFAULT_OPTS} -s https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/reference/AD/ADEN)
-    elif [[ "$REGION_ID" == "8" ]]; then
-        echo -e "${Font_Green}本次测试已结束，感谢使用此脚本${Font_Suffix}"
-        echo -e ''
-        echo -e "${Font_Yellow}检测脚本当天运行次数: ${TODAY_RUN_TIMES}; 共计运行次数: ${TOTAL_RUN_TIMES}${Font_Suffix}"
-        echo -e ''
-        bash <(curl ${CURL_DEFAULT_OPTS} -s https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/reference/AD/ADKR)
-        echo -e ''
-    elif [[ "$REGION_ID" == "3" ]]; then
-        echo -e "${Font_Green}本次测试已结束，感谢使用此脚本${Font_Suffix}"
-        echo -e ''
-        echo -e "${Font_Yellow}检测脚本当天运行次数: ${TODAY_RUN_TIMES}; 共计运行次数: ${TOTAL_RUN_TIMES}${Font_Suffix}"
-        echo -e ''
-        bash <(curl ${CURL_DEFAULT_OPTS} -s https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/reference/AD/ADJP)
-        echo -e ''
     else
         echo -e "${Font_Green}本次测试已结束，感谢使用此脚本${Font_Suffix}"
         echo -e ''
         echo -e "${Font_Yellow}检测脚本当天运行次数: ${TODAY_RUN_TIMES}; 共计运行次数: ${TOTAL_RUN_TIMES}${Font_Suffix}"
-        echo -e ''
-        bash <(curl ${CURL_DEFAULT_OPTS} -s https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/reference/AD/AD1)
-        echo -e ''
-        bash <(curl ${CURL_DEFAULT_OPTS} -s https://raw.githubusercontent.com/lmc999/RegionRestrictionCheck/main/reference/AD/AD2)
     fi
 }
 

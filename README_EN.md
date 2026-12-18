@@ -1,5 +1,5 @@
 ## Introduction
-This script was modified based on [CoiaPrant/MediaUnlock_Test](https://github.com/CoiaPrant/MediaUnlock_Test)
+This ad-free version runs from the repository root. It is based on [CoiaPrant/MediaUnlock_Test](https://github.com/CoiaPrant/MediaUnlock_Test)
 
 + Optimise Disneyplus accuracy
 
@@ -67,30 +67,31 @@ This script was modified based on [CoiaPrant/MediaUnlock_Test](https://github.co
 
 **General Use**
 ````bash
-bash <(curl -L -s https://git.io/JRw8R) -E en
+bash ./check.sh -E en
 ````
 
 **Test IPv4 Result Only**
 ````bash
-bash <(curl -L -s https://git.io/JRw8R) -E en -M 4
+bash ./check.sh -E en -M 4
 ````
 
 **Test IPv6 Result Only**
 ````bash
-bash <(curl -L -s https://git.io/JRw8R) -E en -M 6
+bash ./check.sh -E en -M 6
 ````
 
 **Specify a Certain Interface to be Tested**
 ````bash
-bash <(curl -L -s https://git.io/JRw8R) -E en -I eth0
+bash ./check.sh -E en -I eth0
 ````
 
 **Or run in docker**
 ````docker
-docker run --rm -ti --net=host lmc999/regioncheck && docker rmi lmc999/regioncheck
+docker build -t regioncheck .
+docker run --rm -ti --net=host regioncheck
 ````
 
 
 ## Thanks To
-[柠檬大佬](https://t.me/ilemonrain), please support [Lemonbench](https://github.com/LemonBench/LemonBench)
+柠檬大佬, author of [Lemonbench](https://github.com/LemonBench/LemonBench)
 

@@ -4,7 +4,7 @@
 </p>
 
 ## For English user please see
-### [Introduction](https://github.com/lmc999/RegionRestrictionCheck/blob/main/README_EN.md)
+### [Introduction](README_EN.md)
 
 ## 脚本介绍
 
@@ -17,34 +17,34 @@
 
 ## 使用方法
 
-**使用脚本前请确认 curl 已安装**
+本版本已移除推广内容。请先安装 curl，在仓库根目录运行以下命令。
 
 ````bash
-bash <(curl -L -s check.unlock.media)
+bash ./check.sh
 ````
 
 ##### 只检测 IPv4 结果：
 
 ````bash
-bash <(curl -L -s check.unlock.media) -M 4
+bash ./check.sh -M 4
 ````
 
 ##### 只检测 IPv6 结果：
 
 ````bash
-bash <(curl -L -s check.unlock.media) -M 6
+bash ./check.sh -M 6
 ````
 
 ##### 指定检测的网卡名称：
 
 ````bash
-bash <(curl -L -s check.unlock.media) -I eth0
+bash ./check.sh -I eth0
 ````
 
 ##### 直接测试指定的区域编号：
 
 ````bash
-bash <(curl -L -s check.unlock.media) -R 0
+bash ./check.sh -R 0
 ````
 
 如果不指定区域编号或区域编号为空，则显示区域选择菜单
@@ -52,13 +52,14 @@ bash <(curl -L -s check.unlock.media) -R 0
 ##### 选择脚本语言为英文：
 
 ````bash
-bash <(curl -L -s check.unlock.media) -E en
+bash ./check.sh -E en
 ````
 
 **或者直接运行以下 Docker 命令** (兼容 ARM 架构)
 
 ````
-docker run --rm -ti --net=host lmc999/regioncheck && docker rmi lmc999/regioncheck > /dev/null 2>&1
+docker build -t regioncheck .
+docker run --rm -ti --net=host regioncheck
 ````
 
 ## 安装依赖
@@ -169,22 +170,12 @@ if ... elif 不利于代码的阅读性，在函数中，建议使用更简洁�
 
 能以 shell 方式解决的问题，请尽量以 shell 方式实现。
 
-## 赞助
-
-如果觉得脚本对你有帮助，可以考虑请作者喝一箱健力宝
-
-![image](https://i.imgur.com/HHbZgUsl.jpg)
-
-![image](https://i.imgur.com/MWXifObl.jpg)
-
 ## 交流
 
 脚本使用过程中出现 bug 欢迎提交 issue
 
-你亦可直接添加 [TG群组](https://t.me/gameaccelerate) 分享你的建议
-
 ## 特别鸣谢
 
-[柠檬大佬](https://t.me/ilemonrain) ，目前市面的流媒体解锁检测脚本都是从 [Lemonbench](https://github.com/LemonBench/LemonBench) 演化而来
+柠檬大佬 ，目前市面的流媒体解锁检测脚本都是从 [Lemonbench](https://github.com/LemonBench/LemonBench) 演化而来
 
 [onoc1yn](https://github.com/onoc1yn) 提供多架构 docker 解决方案及 Hulu Cookies 加密方案
