@@ -16,7 +16,41 @@
 
 ## 使用方法
 
-本版本已移除推广内容。请先安装 curl，在仓库根目录运行以下命令。
+本版本已移除推广内容和运行次数统计。请先安装 Bash 和 curl，其他依赖见下方的[安装依赖](#安装依赖)。
+
+### 服务器一键检测
+
+在 Bash 终端中任选一条命令运行，无需克隆仓库。命令会下载并执行本仓库 `main` 分支的最新脚本。
+
+**一键检测（打开地区选择菜单）**
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionCheck/main/check.sh)
+```
+
+**仅检测 IPv4**
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionCheck/main/check.sh) -M 4
+```
+
+**仅检测 IPv6**
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionCheck/main/check.sh) -M 6
+```
+
+**自动运行「全部平台」模式（跳过地区选择菜单）**
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionCheck/main/check.sh) -R 66
+```
+
+当前 `-R 66` 未包含东南亚、印度和非洲。如需检测这些地区，请分别使用 `-R 9`、`-R 10`、`-R 11`。
+
+### 本地运行
+
+克隆仓库后，在仓库根目录运行以下命令。
 
 ````bash
 bash ./check.sh
@@ -54,7 +88,7 @@ bash ./check.sh -R 0
 bash ./check.sh -E en
 ````
 
-**或者直接运行以下 Docker 命令** (兼容 ARM 架构)
+### Docker 运行（兼容 ARM 架构）
 
 ````
 docker build -t regioncheck .
