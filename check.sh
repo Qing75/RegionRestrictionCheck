@@ -4438,23 +4438,47 @@ function WebTest_OpenAI() {
 }
 
 function WebTest_Gemini() {
-    local tmpresult=$(curl "${CURL_DEFAULT_OPTS[@]}" -sL "https://gemini.google.com" --user-agent "${UA_BROWSER}")
-    if [[ "$tmpresult" = "curl"* ]]; then
-        echo -n -e "\r Google Gemini:\t\t\t\t${Font_Red}Failed (Network Connection)${Font_Suffix}\n"
-        return
-    fi
-    result=$(echo "$tmpresult" | grep -q '45631641,null,true' && echo "Yes" || echo "")
-    countrycode=$(echo "$tmpresult" | grep -o ',2,1,200,"[A-Z]\{3\}"' | sed 's/,2,1,200,"//;s/"//' || echo "")
-    if [ -n "$result" ] && [ -n "$countrycode" ]; then
-        echo -n -e "\r Google Gemini:\t\t\t\t${Font_Green}Yes (Region: $countrycode)${Font_Suffix}\n"
-        return
-    elif [ -n "$result" ]; then
-        echo -n -e "\r Google Gemini:\t\t\t\t${Font_Green}Yes${Font_Suffix}\n"
-        return
+    local response meta status url body region message rc=0 color=$Font_Yellow
+    response=$(curl "${CURL_DEFAULT_OPTS[@]}" -sL 'https://gemini.google.com/' \
+        --user-agent "$UA_BROWSER" -w '\n%{http_code} %{url_effective}') || rc=$?
+    meta=${response##*$'\n'}
+    status=${meta%% *}
+    url=${meta#* }
+
+    if (( rc == 28 )); then
+        message='Connection Timeout'
+    elif (( rc != 0 )); then
+        message="Network Error (curl $rc)"
     else
-        echo -n -e "\r Google Gemini:\t\t\t\t${Font_Red}No${Font_Suffix}\n"
-        return
+        case "$status" in
+            200)
+                body=${response%$'\n'*}
+                # A public landing page confirms web access, not signed-in chat access.
+                if [[ $url == https://accounts.google.com/* ]]; then
+                    message='Sign-in Required'
+                elif [[ $url == https://consent.google.com/* ]]; then
+                    message='Consent Required'
+                elif [[ $url != https://gemini.google.com/* ]]; then
+                    message='Unexpected Redirect'
+                elif grep -Eiq '>[[:space:]]*(Google )?Gemini (is not|isn.t) (currently )?(available|supported) in your (country|region|location)|>[[:space:]]*您所在的(国家或)?地区(暂时|目前|尚)?不支持 *Gemini' <<< "$body"; then
+                    message='Region Restricted'
+                    color=$Font_Red
+                elif grep -Eiq '<title[^>]*>[^<]*Gemini[^<]*</title>' <<< "$body"; then
+                    message='Accessible'
+                    color=$Font_Green
+                    region=$(grep -oP ',2,1,200,"\K[A-Z]{3}(?=")' <<< "$body" | head -n 1)
+                    if [[ -n $region ]]; then message+=" (Region: $region)"; fi
+                else
+                    message='Unknown (Unexpected Page)'
+                fi
+                ;;
+            403) message='Access Denied (403)'; color=$Font_Red ;;
+            429) message='Rate Limited (429)' ;;
+            5??) message="Server Error ($status)" ;;
+            *) message="Unexpected HTTP Status ($status)" ;;
+        esac
     fi
+    printf '\r Google Gemini:\t\t\t\t%b%s%b\n' "$color" "$message" "$Font_Suffix"
 }
 
 function WebTest_Claude() {
