@@ -46,11 +46,13 @@ bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionChec
 bash <(curl -fsSL https://raw.githubusercontent.com/Qing75/RegionRestrictionCheck/main/check.sh) -R 66
 ```
 
-当前 `-R 66` 未包含东南亚、印度和非洲。如需检测这些地区，请分别使用 `-R 9`、`-R 10`、`-R 11`。
+`-R 66` 检测全球平台和全部 11 个地区，包括东南亚、印度和非洲。体育直播单独使用 `-R 99`。Instagram 音乐单独使用 `-R 88`，会下载并校验预编译程序，仅支持 Linux x86_64 和 aarch64。脚本的网络参数适用于下载过程，无法控制该程序内部的网络请求。
+
+不指定 `-M` 时，脚本依次检测可用的 IPv4 和 IPv6。使用 `-M 0` 时只测一种，优先 IPv4，连通性检测失败后再尝试 IPv6。
 
 ### 本地运行
 
-克隆仓库后，在仓库根目录运行以下命令。
+克隆仓库后，在仓库根目录运行以下命令。脚本优先读取本地 `cookies` 和 `reference/` 中的机场代码表，缺失时从本仓库下载。可通过 `git pull` 更新本地数据。
 
 ````bash
 bash ./check.sh
@@ -162,7 +164,7 @@ opkg install grep
 
 纯 bash shell 实现的流媒体检测功能，可免 ROOT 执行，支持多个平台。可用于批量测试多个地区的流媒体网站解锁情况。
 
-具体的各个地区流媒体测试支持情况，详见 [supported_platforms](https://github.com/lmc999/RegionRestrictionCheck/blob/main/reference/supported_platforms.md)
+具体的各个地区流媒体测试支持情况，详见 [supported_platforms](reference/supported_platforms.list)
 
 ## 注意事项
 
